@@ -9,8 +9,8 @@ Ces opérations sont validées. Exécuter le plan jusqu'au maximum réalisable, 
 ## 1. État initial
 
 - [x] Localiser les deux clones et vérifier leurs branches, modifications locales, fichiers non suivis et différences avec `origin`. Respecter les instructions locales applicables et préserver les changements préexistants.
-- [ ] Utiliser `inventaire-markdown-parachord.md` comme point de départ. Actualiser les comptages à partir des fichiers locaux, en distinguant les fichiers suivis, les ajouts locaux et les liens symboliques. Exclure les dépendances installées, caches et artefacts générés.
-- [ ] Relever les commandes de compilation et de vérification existantes, les dépendances et les références aux tests et à iOS. Établir un état de référence pour les vérifications finales ; les anciens tests n'ont pas besoin d'être exécutés ou réparés.
+- [x] Utiliser `inventaire-markdown-parachord.md` comme point de départ. Actualiser les comptages à partir des fichiers locaux, en distinguant les fichiers suivis, les ajouts locaux et les liens symboliques. Exclure les dépendances installées, caches et artefacts générés.
+- [x] Relever les commandes de compilation et de vérification existantes, les dépendances et les références aux tests et à iOS. Établir un état de référence pour les vérifications finales ; les anciens tests n'ont pas besoin d'être exécutés ou réparés.
 
 ### Repères issus de l'audit GitHub
 
@@ -29,22 +29,22 @@ Sur Mobile, `AGENTS.md` pointe vers `CLAUDE.md`. Dans `iosApp/`, `CLAUDE.md` poi
 
 ### Desktop
 
-- [ ] Supprimer `tests/` et `jest.config.js`, y compris les fixtures, helpers et mocks associés. Supprimer les documents consacrés aux anciennes suites, dont `docs/plans/2026-01-18-comprehensive-test-plan.md` et `docs/test-reports/2026-01-20-external-playback-test-checklist.md`.
-- [ ] Désinstaller Jest (`npm uninstall jest`), retirer ses scripts `test`, `test:watch`, `test:coverage`, `test:playback`, `test:resolver`, `test:legacy` et `pretest` ainsi que ses éventuelles configurations résiduelles. Actualiser `package-lock.json` via npm. Nettoyer le cache Jest s'il existe, avant la désinstallation.
-- [ ] Retirer les étapes Jest des workflows, dont `.github/workflows/test.yml` et les éventuels workflows de design. Conserver les vérifications statiques utiles (lint, types, compilation), en simplifiant et renommant le workflow si nécessaire.
+- [x] Supprimer `tests/` et `jest.config.js`, y compris les fixtures, helpers et mocks associés. Supprimer les documents consacrés aux anciennes suites, dont `docs/plans/2026-01-18-comprehensive-test-plan.md` et `docs/test-reports/2026-01-20-external-playback-test-checklist.md`.
+- [x] Désinstaller Jest (`npm uninstall jest`), retirer ses scripts `test`, `test:watch`, `test:coverage`, `test:playback`, `test:resolver`, `test:legacy` et `pretest` ainsi que ses éventuelles configurations résiduelles. Actualiser `package-lock.json` via npm. Nettoyer le cache Jest s'il existe, avant la désinstallation.
+- [x] Retirer les étapes Jest des workflows, dont `.github/workflows/test.yml` et les éventuels workflows de design. Conserver les vérifications statiques utiles (lint, types, compilation), en simplifiant et renommant le workflow si nécessaire.
 - [ ] Vérifier la disparition des anciennes suites, scripts et dépendances dédiées, puis vérifier la compilation et les contrôles statiques.
 
 ### Mobile
 
-- [ ] Supprimer `app/src/test/`, `shared/src/commonTest/`, `shared/src/androidUnitTest/` et tout autre ancien dossier de tests identifié localement.
-- [ ] Supprimer les trois fixtures `docs/no-false-drop-scenarios.json`, `docs/nway-key-unify-fixtures.json` et `docs/nway-playlist-merge-fixtures.json`, après vérification qu'elles servent exclusivement aux tests.
-- [ ] Retirer les dépendances de test, configurations et options Gradle, références au catalogue de versions et étapes CI devenues inutiles (JUnit, MockK, Robolectric, kotlin-test, coroutines-test, etc., selon l'usage réel). Préserver les dépendances utilisées en production.
+- [x] Supprimer `app/src/test/`, `shared/src/commonTest/`, `shared/src/androidUnitTest/` et tout autre ancien dossier de tests identifié localement.
+- [x] Supprimer les trois fixtures `docs/no-false-drop-scenarios.json`, `docs/nway-key-unify-fixtures.json` et `docs/nway-playlist-merge-fixtures.json`, après vérification qu'elles servent exclusivement aux tests.
+- [x] Retirer les dépendances de test, configurations et options Gradle, références au catalogue de versions et étapes CI devenues inutiles (JUnit, MockK, Robolectric, kotlin-test, coroutines-test, etc., selon l'usage réel). Préserver les dépendances utilisées en production.
 - [ ] Vérifier la disparition des anciennes suites et la compilation Android.
 
 ## 3. Retirer intégralement le support iOS
 
-- [ ] Supprimer `iosApp/`, `shared/src/iosMain/`, `docs/design/parachord-ios/` et les plans exclusivement iOS. L'audit GitHub recensait respectivement 82, 19, 59 et 13 fichiers dans ces emplacements, soit 173 au total.
-- [ ] Retirer les cibles `iosArm64`, `iosSimulatorArm64`, frameworks natifs iOS, dépendances Darwin, configurations Xcode, scripts TestFlight, éventuels workflows et autres références exclusivement iOS.
+- [x] Supprimer `iosApp/`, `shared/src/iosMain/`, `docs/design/parachord-ios/` et les plans exclusivement iOS. L'audit GitHub recensait respectivement 82, 19, 59 et 13 fichiers dans ces emplacements, soit 173 au total.
+- [x] Retirer les cibles `iosArm64`, `iosSimulatorArm64`, frameworks natifs iOS, dépendances Darwin, configurations Xcode, scripts TestFlight, éventuels workflows et autres références exclusivement iOS.
 - [ ] Nettoyer les références documentaires obsolètes, notamment le plan iOS du dépôt Desktop et les passages iOS des guides d'agents.
 - [ ] Conserver les intégrations Apple Music, les fonctionnalités macOS Desktop et le code Kotlin partagé utilisé par Android. Maintenir la structure Gradle nécessaire à Android ; une réarchitecture générale de la plateforme est hors périmètre.
 - [ ] Vérifier les références résiduelles et la compilation Android et Desktop.
@@ -93,3 +93,9 @@ Mettre à jour les cases au fur et à mesure. Supprimer `inventaire-markdown-par
 - Desktop : `a56208dca339167adc7b93de408e43636dd7a62b`. Android : `2e446ba0d7c8370ee057753afcc6d95f9faf6f69`.
 - Comptage initial hors documents temporaires PLAN/inventaire : Desktop 109 chemins Markdown et 2 055 855 caractères ; Android 72 chemins et 1 698 097 caractères. Les alias symboliques sont dédupliqués.
 - Les résultats des étapes seront ajoutés ici au fil des commits.
+
+- État de référence Desktop : installation npm, lint (0 erreur, 288 avertissements), typecheck et bundle renderer réussis. Android : Gradle bloqué au téléchargement (Java ne reprend pas automatiquement le proxy réseau).
+- Premiers commits publiés par l’accès GitHub connecté ; le terminal Git ne possède pas de credential de push.
+
+- Étape 2 : anciennes suites retirées (Desktop 127 fichiers ; Android 155 fichiers, fixtures comprises). Jest et ses dépendances transitives retirés par npm.
+- Étape 3 : cibles/sources iOS, app Swift/Xcode et maquettes supprimées. Les intégrations Apple Music Android/macOS restent conservées.

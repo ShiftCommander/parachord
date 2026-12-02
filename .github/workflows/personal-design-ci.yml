@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  renderer-and-tests:
+  renderer:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -31,5 +31,3 @@ jobs:
         run: |
           npm run lint
           npm run typecheck
-      - name: Run full Jest suite
-        run: npm test -- --runInBand

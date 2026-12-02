@@ -1,4 +1,4 @@
-name: Test
+name: Checks
 
 on:
   push:
@@ -6,7 +6,7 @@ on:
   pull_request:
 
 jobs:
-  jest:
+  checks:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -20,12 +20,3 @@ jobs:
         run: npm run lint
       - name: Type-check @ts-check modules
         run: npm run typecheck
-      - name: Run test suite
-        run: npm test
-        env:
-          # npm test's pretest hook builds the generated renderer bundle
-          # (app.js) from src/renderer/app.js. Includes the plugin pipeline
-          # drift guard (tests/plugins/axes-drift.test.js) — a PR that edits
-          # plugins/*.axe or the FALLBACK block without updating plugins-src
-          # (or vice versa) fails here.
-          CI: true
