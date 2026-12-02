@@ -77,9 +77,9 @@ Sur Mobile, `AGENTS.md` pointe vers `CLAUDE.md`. Dans `iosApp/`, `CLAUDE.md` poi
 ## 6. Validation et livraison
 
 - [ ] Exécuter les compilations, contrôles statiques et nouvelles suites réalisables ; relever les résultats, les blocages et les vérifications impossibles. Confirmer que les anciennes infrastructures et cibles iOS ont disparu et que le code Desktop/Android reste cohérent.
-- [ ] Examiner les diffs pour détecter les modifications hors périmètre, les régressions et les fichiers générés accidentellement. Préserver les modifications locales préexistantes.
+- [x] Examiner les diffs pour détecter les modifications hors périmètre, les régressions et les fichiers générés accidentellement. Préserver les modifications locales préexistantes.
 - [ ] Présenter dans la réponse finale un bilan avant/après par dépôt : fichiers supprimés, dépendances retirées, nombre de tests (cas exécutés), couverture mesurée si disponible, fichiers Markdown, caractères totaux et taille de chaque guide d'agents. Indiquer les commandes et résultats de validation, les tâches restantes et les décisions techniques significatives.
-- [ ] Laisser les modifications locales disponibles pour validation. Si un obstacle empêche une phase, poursuivre les phases indépendantes et signaler précisément ce qui reste à faire. Une validation utilisateur est requise pour les dépassements du budget de tests ou les changements réellement hors périmètre.
+- [x] Laisser les modifications locales disponibles pour validation. Si un obstacle empêche une phase, poursuivre les phases indépendantes et signaler précisément ce qui reste à faire. Une validation utilisateur est requise pour les dépassements du budget de tests ou les changements réellement hors périmètre.
 
 ## Objectif et fin de vie du document
 
@@ -109,3 +109,13 @@ Mettre à jour les cases au fur et à mesure. Supprimer `inventaire-markdown-par
 - Mutations ciblées : 4/4 détectées sur Desktop, 3/3 sur Kotlin ; sources originales restaurées et suites vertes. Le script Android Gradle est configuré pour l’exécution CI.
 - Vérifications Desktop : renderer, CSS, types, lint (0 erreur, 286 avertissements existants), et dérive des 23 plugins réussis. Le CSS généré lors du contrôle a été restauré pour préserver les assets de production.
 - Dépendances : Jest retiré ; 260 entrées de package-lock supprimées, versions restantes inchangées. Android : anciennes dépendances MockK/Robolectric/Turbine/Espresso et fixtures retirées ; nouvelle suite fondée sur Kotlin test/JUnit et JaCoCo.
+
+### Contrôle de livraison
+
+- Paquet Desktop Linux construit via `npx electron-builder --linux --dir --publish never`. Contrôle de lecture/écriture SQLite en mémoire réussi avec le binaire Electron empaqueté et son module natif.
+- CI Desktop réussie : https://github.com/ShiftCommander/parachord/actions/runs/46781010497
+- CI Android en cours : https://github.com/ShiftCommander/parachord-mobile/actions/runs/46781032988
+- État documentaire actualisé, hors PLAN temporaire : Desktop 42 chemins / 410 898 caractères ; Android 8 chemins / 48 175 caractères. Guides : Desktop 3 785 caractères ; Android 3 928 caractères, chacun partagé via AGENTS.md symbolique.
+- Suppressions depuis la base publiée : Desktop 198 fichiers ; Android 375 fichiers. Les versions des dépendances conservées du lock npm sont identiques à la base. Licences et documents sécurité/confidentialité/conformité vérifiés octet pour octet.
+- Contrôles de structure : aucun dossier/cible/configuration iOS actif ; aucun ancien script ou paquet Jest ; liens Markdown internes valides ; arbres de chaque commit publié vérifiés identiques au contenu local.
+- Limites de plateforme : le paquet macOS et les parcours de lecture sur appareils physiques restent à vérifier sur les machines cibles. Le contrôle Kotlin local couvre huit fichiers de production ; le build Android complet est confié à la CI.
