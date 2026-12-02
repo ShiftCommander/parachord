@@ -1,5 +1,5 @@
 // @ts-check
-// protocol-url.js — URL/protocol pure helpers shared by the renderer and jest.
+// protocol-url.js — URL/protocol pure helpers shared by the renderer and Node.
 //
 // Contains (extracted from app.js, maintainability plan Track 2a):
 //  - isPublicHttpUrl — the SSRF guard for user-supplied URLs in parachord://
@@ -27,10 +27,8 @@
 //    main-process playlists-save handler replaces the stored record outright,
 //    so any field missing from the payload is deleted on disk.
 //
-// Dual-loaded: index.html loads this before app.js (window.* exposure); jest
-// and the main process require() it. tests/helpers/{url-safety,
-// playlist-url-classify}.js are thin re-exports of this module — the old
-// byte-copy SYNC mirrors are gone.
+// Dual-loaded: index.html loads this before app.js (window.* exposure); Node tests
+// and the main process require() it directly.
 
 (function () {
   function isPublicHttpUrl(urlString) {

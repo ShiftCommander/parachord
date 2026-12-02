@@ -214,11 +214,11 @@ npm run build:linux  # Linux (.AppImage, .deb, .rpm)
 
 ### The renderer is a generated bundle
 
-Edit `src/renderer/app.js`. The root `app.js` that `index.html` loads is an esbuild bundle of it (plain IIFE, no minify, no transforms, with a source map), gitignored and rebuilt by the `prestart`, `predev`, `pretest` and `prebuild` hooks, so a plain `npm start` or `npm test` never runs stale code. Edits to the root file are overwritten on the next build.
+Edit `src/renderer/app.js`. The root `app.js` that `index.html` loads is an esbuild bundle of it (plain IIFE, no minify, no transforms, with a source map), gitignored and rebuilt by the `prestart`, `predev` and `prebuild` hooks. CI also builds the renderer explicitly. The native tests import production source modules directly. Edits to the root file are overwritten on the next build.
 
 ### Plug-ins are generated too
 
-The source of a bundled plug-in is `plugins-src/<id>/manifest.json` plus `implementation.js`, a real module you can `require` in tests. `node scripts/build-axes.js` (also `npm run axes`) writes `plugins/<id>.axe`, the matching fallback entry in the renderer, and the version in `marketplace-manifest.json`. Bump `manifest.version` when the implementation changes, or installed copies won't re-download. `npm run axes:check` fails on any drift and runs in the test suite, so never hand-edit an `.axe`.
+The source of a bundled plug-in is `plugins-src/<id>/manifest.json` plus `implementation.js`, a real module you can `require` in tests. `node scripts/build-axes.js` (also `npm run axes`) writes `plugins/<id>.axe`, the matching fallback entry in the renderer, and the version in `marketplace-manifest.json`. Bump `manifest.version` when the implementation changes, or installed copies won't re-download. `npm run axes:check` fails on any drift and is checked independently in CI. Edit plugin sources and regenerate the bundled `.axe` files.
 
 ### Checks
 
@@ -227,7 +227,10 @@ CI runs these on every push and pull request; run them locally first:
 ```bash
 npm run lint        # ESLint — strict on the extracted modules, warnings only on the legacy files
 npm run typecheck   # tsc over the modules that opted into checkJs
-npm test            # Jest (builds the renderer bundle first; needs Node 24.9+, see Building from Source)
+npm test            # Native Node behavioral suite
+npm run test:coverage
+npm run test:mutations
+npm run axes:check
 ```
 
 Several runtime dependencies are ESM-only (`chokidar`, `electron-store`, `music-metadata`). The main process is CommonJS and loads them through Node's `require(esm)`, which Electron 44's Node 24 supports; `electron-store`'s class is therefore `require('electron-store').default`. Tests run with the native Node runner.

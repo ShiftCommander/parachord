@@ -20,7 +20,7 @@ Use Node 24. `npm ci --ignore-scripts` installs tools without downloading/buildi
 
 ## Tests and documentation
 
-Tests call production modules and protect observable outcomes. Native Node tests require no Jest. Shared sync scenarios cover both JS and Kotlin implementations. Keep the suite below 200 cases; consolidate similar cases. Network/player adapters may be substituted at real external boundaries. Use coverage and targeted mutations to assess assertions.
+Tests call production modules and protect observable outcomes. Tests use the native Node runner. Shared sync scenarios cover both JS and Kotlin implementations. Keep the suite below 200 cases; consolidate similar cases. Network/player adapters may be substituted at real external boundaries. Use coverage and targeted mutations to assess assertions.
 
 Start with [README](README.md), [protocol schema](docs/protocol-schema.md), [privacy policy](docs/PRIVACY_POLICY.md), [compliance review](docs/THIRD_PARTY_COMPLIANCE_REVIEW.md) and [design system](design-system/README.md). Preserve licenses and security findings. Future decomposition/type work is listed in [TODO](TODO.md).
 

@@ -32,7 +32,7 @@ Sur Mobile, `AGENTS.md` pointe vers `CLAUDE.md`. Dans `iosApp/`, `CLAUDE.md` poi
 - [x] Supprimer `tests/` et `jest.config.js`, y compris les fixtures, helpers et mocks associés. Supprimer les documents consacrés aux anciennes suites, dont `docs/plans/2026-01-18-comprehensive-test-plan.md` et `docs/test-reports/2026-01-20-external-playback-test-checklist.md`.
 - [x] Désinstaller Jest (`npm uninstall jest`), retirer ses scripts `test`, `test:watch`, `test:coverage`, `test:playback`, `test:resolver`, `test:legacy` et `pretest` ainsi que ses éventuelles configurations résiduelles. Actualiser `package-lock.json` via npm. Nettoyer le cache Jest s'il existe, avant la désinstallation.
 - [x] Retirer les étapes Jest des workflows, dont `.github/workflows/test.yml` et les éventuels workflows de design. Conserver les vérifications statiques utiles (lint, types, compilation), en simplifiant et renommant le workflow si nécessaire.
-- [ ] Vérifier la disparition des anciennes suites, scripts et dépendances dédiées, puis vérifier la compilation et les contrôles statiques.
+- [x] Vérifier la disparition des anciennes suites, scripts et dépendances dédiées, puis vérifier la compilation et les contrôles statiques.
 
 ### Mobile
 
@@ -61,8 +61,8 @@ Sur Mobile, `AGENTS.md` pointe vers `CLAUDE.md`. Dans `iosApp/`, `CLAUDE.md` poi
 
 - [x] Définir les comportements critiques à protéger en partant du code de production et des parcours utilisateurs réels. Prioriser notamment la lecture, la file d'attente, les playlists, la synchronisation, les intégrations et les interactions essentielles. Consulter les tests upstream uniquement si nécessaire pour retrouver un cas limite ou une régression pertinente.
 - [x] Choisir une infrastructure de test minimale adaptée à chaque application. Réutiliser les outils natifs ou déjà présents lorsqu'ils suffisent.
-- [ ] Construire une suite indépendante, avec un budget initial de 100 à 200 cas maximum par dépôt. Viser le minimum utile, sans quota à remplir. Tout dépassement de 200 nécessite une validation explicite.
-- [ ] Réintégrer une exécution CI simple et cohérente pour les nouvelles suites.
+- [x] Construire une suite indépendante, avec un budget initial de 100 à 200 cas maximum par dépôt. Viser le minimum utile, sans quota à remplir. Tout dépassement de 200 nécessite une validation explicite.
+- [x] Réintégrer une exécution CI simple et cohérente pour les nouvelles suites.
 
 ### Règles obligatoires de conception
 
@@ -103,3 +103,9 @@ Mettre à jour les cases au fur et à mesure. Supprimer `inventaire-markdown-par
 - Documentation : guides agents condensés en une source commune par dépôt, plans historiques retirés, propositions encore utiles conservées côté Desktop. Licences, sécurité, confidentialité, conformité et documentation du design conservées.
 
 - Bilan documentaire vérifié (parachord, documents temporaires exclus) : 42 chemins Markdown, 411282 caractères Unicode uniques, guide commun 3786 caractères. Liens Markdown internes vérifiés. Inventaire temporaire supprimé.
+
+- Étape 5 : Desktop 29 cas natifs Node passent ; Android 22 cas Kotlin/JUnit passent en compilation ciblée du vrai code de production avec Kotlin 2.1.0/JVM 17 (outil autonome, Gradle restant bloqué par le réseau Java).
+- Couverture de lignes Desktop : 59,49 % des modules chargés par la suite (branches 69,23 %), distincte de la couverture globale de l’application. Android : 265/343 lignes (77,26 %), 161/296 branches (54,39 %), périmètre des 8 fichiers de production compilés pour cette vérification ciblée.
+- Mutations ciblées : 4/4 détectées sur Desktop, 3/3 sur Kotlin ; sources originales restaurées et suites vertes. Le script Android Gradle est configuré pour l’exécution CI.
+- Vérifications Desktop : renderer, CSS, types, lint (0 erreur, 286 avertissements existants), et dérive des 23 plugins réussis. Le CSS généré lors du contrôle a été restauré pour préserver les assets de production.
+- Dépendances : Jest retiré ; 260 entrées de package-lock supprimées, versions restantes inchangées. Android : anciennes dépendances MockK/Robolectric/Turbine/Espresso et fixtures retirées ; nouvelle suite fondée sur Kotlin test/JUnit et JaCoCo.

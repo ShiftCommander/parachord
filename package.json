@@ -25,7 +25,10 @@
     "prestart": "node scripts/build-renderer.js",
     "predev": "node scripts/build-renderer.js",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit --allowJs --checkJs --target ES2022 --module commonjs --skipLibCheck protocol-url.js"
+    "typecheck": "tsc --noEmit --allowJs --checkJs --target ES2022 --module commonjs --skipLibCheck protocol-url.js",
+    "test": "node --test tests/*.test.js",
+    "test:coverage": "node --test --experimental-test-coverage tests/*.test.js",
+    "test:mutations": "node scripts/check-test-mutations.js"
   },
   "keywords": [
     "music",

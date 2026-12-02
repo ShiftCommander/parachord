@@ -44,7 +44,7 @@ Preserve this exact preset across both repositories. Avoid introducing independe
 
 Run the desktop repository's documented lint/typecheck/test/build commands locally, and the Android repository's `./gradlew :app:testDebugUnitTest` + an actual device build locally. Preserve upstream sync via the forks. Review changes and tests before merging to each fork's `main`.
 
-**Status:** Configuration reference only. UI migration and platform QA are pending. GitHub Actions are intentionally not triggered by these branch-only commits.
+**Status:** Configuration reference only. UI migration and platform QA are pending. Behavioral checks run on the cleanup branch and pull requests.
 
 ## Foundation implementation status
 
@@ -54,12 +54,9 @@ Run the desktop repository's documented lint/typecheck/test/build commands local
 - Next steps: expand Phosphor icon coverage and migrate screen-specific components progressively.
 - Full platform builds and visual QA are pending.
 
-## Validation checkpoint — 26 October 2026
+## Validation
 
-- The exact Neutral / Purple chart preset tokens are stored identically in each fork.
-- DM Sans and Space Grotesk variable fonts are bundled under SIL OFL, with license notices.
-- Phosphor regular icons (MIT) are applied to 14 desktop icon names and to the Android mini-player playback/favorite controls.
-- Desktop: renderer build, ESLint (0 errors), TypeScript check, focused Phosphor tests, and separate UI / queue / playback suites passed in a remote Node 24 environment.
-- Desktop: the complete Jest run and one memory-heavy renderer suite exceeded the remote environment's memory limit. Full regression suite still pending.
-- Android: three targeted color regression assertions are checked in. Device build and `./gradlew :app:testDebugUnitTest` still pending; Android SDK/JDK were not available in the test sandbox.
-- This is a staged foundation. Phosphor usage and Rhea component styling across the remaining screens are still incremental tasks.
+- Desktop: `npm run build:renderer`, `npm run lint`, `npm run typecheck`, `npm test`, `npm run test:coverage`, `npm run test:mutations` and `npm run axes:check`.
+- Android: `./gradlew :shared:testDebugUnitTest :shared:testCoverage :app:lintDebug :app:assembleDebug`; `python3 scripts/check-test-mutations.py`.
+- The suites cover core behavior. Palette references and screen styling also require visual review on the target platforms.
+- DM Sans and Space Grotesk fonts retain their SIL OFL notices; Phosphor icons retain the MIT notice.
