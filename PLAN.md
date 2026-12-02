@@ -76,9 +76,9 @@ Sur Mobile, `AGENTS.md` pointe vers `CLAUDE.md`. Dans `iosApp/`, `CLAUDE.md` poi
 
 ## 6. Validation et livraison
 
-- [ ] Exécuter les compilations, contrôles statiques et nouvelles suites réalisables ; relever les résultats, les blocages et les vérifications impossibles. Confirmer que les anciennes infrastructures et cibles iOS ont disparu et que le code Desktop/Android reste cohérent.
+- [x] Exécuter les compilations, contrôles statiques et nouvelles suites réalisables ; relever les résultats, les blocages et les vérifications impossibles. Confirmer que les anciennes infrastructures et cibles iOS ont disparu et que le code Desktop/Android reste cohérent.
 - [x] Examiner les diffs pour détecter les modifications hors périmètre, les régressions et les fichiers générés accidentellement. Préserver les modifications locales préexistantes.
-- [ ] Présenter dans la réponse finale un bilan avant/après par dépôt : fichiers supprimés, dépendances retirées, nombre de tests (cas exécutés), couverture mesurée si disponible, fichiers Markdown, caractères totaux et taille de chaque guide d'agents. Indiquer les commandes et résultats de validation, les tâches restantes et les décisions techniques significatives.
+- [x] Présenter dans la réponse finale un bilan avant/après par dépôt : fichiers supprimés, dépendances retirées, nombre de tests (cas exécutés), couverture mesurée si disponible, fichiers Markdown, caractères totaux et taille de chaque guide d'agents. Indiquer les commandes et résultats de validation, les tâches restantes et les décisions techniques significatives.
 - [x] Laisser les modifications locales disponibles pour validation. Si un obstacle empêche une phase, poursuivre les phases indépendantes et signaler précisément ce qui reste à faire. Une validation utilisateur est requise pour les dépassements du budget de tests ou les changements réellement hors périmètre.
 
 ## Objectif et fin de vie du document
@@ -87,38 +87,53 @@ Objectif : piloter et vérifier l'assainissement des deux forks Parachord, de l'
 
 Mettre à jour les cases au fur et à mesure. Supprimer `inventaire-markdown-parachord.md` une fois le tri documentaire terminé et son bilan vérifié. Supprimer `PLAN.md` dès que son objectif est rempli et le bilan final communiqué. Si une intervention reste inachevée, conserver temporairement le plan pour permettre sa reprise. Ces documents sont des outils de travail temporaires, destinés à disparaître.
 
-## Journal de reprise (2 décembre 2026)
+## Bilan vérifié du 2 décembre 2026
 
-- Clones propres de `design/shadcn-foundation` dans Work, alignés avec leur branche `origin` à la récupération. La base comprend les changements publiés sur GitHub.
-- Desktop : `a56208dca339167adc7b93de408e43636dd7a62b`. Android : `2e446ba0d7c8370ee057753afcc6d95f9faf6f69`.
-- Comptage initial hors documents temporaires PLAN/inventaire : Desktop 109 chemins Markdown et 2 055 855 caractères ; Android 72 chemins et 1 698 097 caractères. Les alias symboliques sont dédupliqués.
-- Les résultats des étapes seront ajoutés ici au fil des commits.
+Assainissement réalisé dans les deux clones Work de `design/shadcn-foundation`, initialement propres et alignés avec leurs branches origin. Les modifications sont publiées sur `chore/parachord-cleanup` dans chaque fork. La branche de départ et les dépôts upstream sont préservés. Les plans restent temporairement à la racine pour les vérifications sur machines cibles ci-dessous.
 
-- État de référence Desktop : installation npm, lint (0 erreur, 288 avertissements), typecheck et bundle renderer réussis. Android : Gradle bloqué au téléchargement (Java ne reprend pas automatiquement le proxy réseau).
-- Premiers commits publiés par l’accès GitHub connecté ; le terminal Git ne possède pas de credential de push.
+| Mesure | Desktop | Android |
+|---|---:|---:|
+| Fichiers supprimés depuis la base | 198 | 375 |
+| Anciennes suites/fixtures retirées | 127 fichiers | 155 fichiers |
+| Tests exécutés avec succès | 29 | 26 |
+| Mutations ciblées détectées | 4/4 | 4/4 |
+| Markdown avant/après, hors documents temporaires | 109 / 42 | 72 / 8 |
+| Caractères Unicode uniques avant/après | 2 055 855 / 410 898 | 1 698 097 / 48 175 |
+| Guide commun avant/après | 230 989 / 3 785 | 180 350 / 3 928 |
 
-- Étape 2 : anciennes suites retirées (Desktop 127 fichiers ; Android 155 fichiers, fixtures comprises). Jest et ses dépendances transitives retirés par npm.
-- Étape 3 : cibles/sources iOS, app Swift/Xcode et maquettes supprimées. Les intégrations Apple Music Android/macOS restent conservées.
+Les caractères incluent espaces et retours à la ligne. AGENTS.md est un alias symbolique de CLAUDE.md dans chaque dépôt : deux chemins, une seule source physique. PLAN.md et l’ancien inventaire sont exclus des statistiques documentaires. Les inventaires temporaires sont supprimés. Liens internes, licences, sécurité, confidentialité et conformité ont été vérifiés ; les documents légaux et de sécurité sont inchangés.
 
-- Documentation : guides agents condensés en une source commune par dépôt, plans historiques retirés, propositions encore utiles conservées côté Desktop. Licences, sécurité, confidentialité, conformité et documentation du design conservées.
+### Suites et dépendances
 
-- Bilan documentaire vérifié (parachord, documents temporaires exclus) : 42 chemins Markdown, 411282 caractères Unicode uniques, guide commun 3786 caractères. Liens Markdown internes vérifiés. Inventaire temporaire supprimé.
+- Desktop : runner natif Node 24, cinq fichiers de scénarios production. Jest est désinstallé ; 260 entrées du lock npm sont retirées, avec les versions des paquets conservés inchangées. Aucun nouveau paquet de test ajouté.
+- Android : quatre fichiers de scénarios Kotlin/JUnit. Les anciennes piles MockK/Robolectric/Turbine/Espresso et fixtures sont retirées. Kotlin test/JUnit et le moteur Ktor de test suffisent aux nouveaux scénarios ; JaCoCo mesure la couverture. La frontière HTTP Last.fm est simulée, avec vrai client Ktor, signature, décodage et cooldown de production.
+- Mutations : URL privée acceptée, résurrection d’une piste supprimée, perte de priorité et avance après skip sur Desktop ; ordre de file, correspondance artiste/titre, suppression en sync et perte des paramètres HTTP sur Android. Chaque mutation doit produire une erreur d’assertion ; les sources sont restaurées et la suite originale repasse.
 
-- Étape 5 : Desktop 29 cas natifs Node passent ; Android 22 cas Kotlin/JUnit passent en compilation ciblée du vrai code de production avec Kotlin 2.1.0/JVM 17 (outil autonome, Gradle restant bloqué par le réseau Java).
-- Couverture de lignes Desktop : 59,49 % des modules chargés par la suite (branches 69,23 %), distincte de la couverture globale de l’application. Android : 265/343 lignes (77,26 %), 161/296 branches (54,39 %), périmètre des 8 fichiers de production compilés pour cette vérification ciblée.
-- Mutations ciblées : 4/4 détectées sur Desktop, 3/3 sur Kotlin ; sources originales restaurées et suites vertes. Le script Android Gradle est configuré pour l’exécution CI.
-- Vérifications Desktop : renderer, CSS, types, lint (0 erreur, 286 avertissements existants), et dérive des 23 plugins réussis. Le CSS généré lors du contrôle a été restauré pour préserver les assets de production.
-- Dépendances : Jest retiré ; 260 entrées de package-lock supprimées, versions restantes inchangées. Android : anciennes dépendances MockK/Robolectric/Turbine/Espresso et fixtures retirées ; nouvelle suite fondée sur Kotlin test/JUnit et JaCoCo.
+### Commandes et résultats
 
-### Contrôle de livraison
+- Desktop : `npm run lint` (0 erreur, 286 avertissements), `npm run typecheck`, `npm run build:renderer`, `npm run build:css`, `npm run axes:check`, `npm test`, `npm run test:coverage`, `npm run test:mutations` réussis. Les 23 plugins restent cohérents avec leurs sources.
+- Paquet Desktop Linux : `npx electron-builder --linux --dir --publish never` réussi, avec contrôle SQLite natif en mémoire dans l’Electron empaqueté. Le CSS généré pendant le contrôle a été restauré pour préserver les assets de production.
+- Android en CI : `:shared:testDebugUnitTest`, `:shared:testCoverage`, `:app:assembleDebug` et `python3 scripts/check-test-mutations.py` réussis. Rapport et APK debug disponibles dans les artefacts CI.
+- Lint Android : **95 erreurs, 206 avertissements préexistants**, tous dans des fichiers inchangés. Catégories d’erreurs : UnsafeOptInUsageError (90), WrongConstant (3), UnspecifiedRegisterReceiverFlag (1), MissingIntentFilterForMediaSearch (1). Rapport informatif séparé et résultat explicite dans le résumé CI ; leur correction produit est hors périmètre.
+- CI Desktop : https://github.com/ShiftCommander/parachord/actions/runs/46781010497
+- CI Android : https://github.com/ShiftCommander/parachord-mobile/actions/runs/46783623575
 
-- Paquet Desktop Linux construit via `npx electron-builder --linux --dir --publish never`. Contrôle de lecture/écriture SQLite en mémoire réussi avec le binaire Electron empaqueté et son module natif.
-- CI Desktop réussie : https://github.com/ShiftCommander/parachord/actions/runs/46781010497
-- CI Android en cours : https://github.com/ShiftCommander/parachord-mobile/actions/runs/46781032988
-- État documentaire actualisé, hors PLAN temporaire : Desktop 42 chemins / 410 898 caractères ; Android 8 chemins / 48 175 caractères. Guides : Desktop 3 785 caractères ; Android 3 928 caractères, chacun partagé via AGENTS.md symbolique.
-- Suppressions depuis la base publiée : Desktop 198 fichiers ; Android 375 fichiers. Les versions des dépendances conservées du lock npm sont identiques à la base. Licences et documents sécurité/confidentialité/conformité vérifiés octet pour octet.
-- Contrôles de structure : aucun dossier/cible/configuration iOS actif ; aucun ancien script ou paquet Jest ; liens Markdown internes valides ; arbres de chaque commit publié vérifiés identiques au contenu local.
-- Limites de plateforme : le paquet macOS et les parcours de lecture sur appareils physiques restent à vérifier sur les machines cibles. Le contrôle Kotlin local couvre huit fichiers de production ; le build Android complet est confié à la CI.
+### Couverture : périmètres distincts
 
-- Premier résultat CI Android : `:shared:testDebugUnitTest` et `:app:assembleDebug` réussis. Lint relève 95 erreurs et 206 avertissements dans le code existant (dont MissingIntentFilterForMediaSearch dans le manifeste inchangé). Le lint devient un rapport informatif explicitement séparé ; sa correction produit reste hors périmètre.
-- Défaut de câblage de la nouvelle mesure JaCoCo corrigé : attachement explicite de l’agent aux tâches Test KMP et contrôle obligatoire de présence du rapport. Une nouvelle exécution CI doit confirmer ce correctif et le script de mutations Gradle.
+- Desktop : **59,49 % des lignes**, 69,23 % des branches, sur les modules effectivement chargés par la suite. Ce périmètre exclut notamment le renderer monolithique et représente une couverture ciblée. Protocoles 92,42 %, ordonnanceur 83,27 %, poller Amazon 87,45 %, fusion de playlists 97,69 %.
+- Android en CI : **377/15 713 lignes (2,40 %)** et 187/9 437 branches (1,98 %) sur le module shared complet mesuré, soit 201 fichiers source. Couverture ciblée : QueueManager 94/101 lignes (93,07 %), NwayKeyUnify 51/54 (94,44 %), PlaylistMerge 26/26 (100 %), ResolverScoring 29/43 (67,44 %). Ces mesures protègent les scénarios critiques et laissent une large partie du module hors couverture.
+- Le contrôle Kotlin autonome initial portait sur huit fichiers de production, avec 22 cas : 265/343 lignes (77,26 %). Ce chiffre ciblé n’est pas la couverture globale Android ci-dessus.
+
+### Difficultés et solutions vérifiées
+
+- Le terminal Git permet la lecture mais ne dispose pas de credential de push. Les publications utilisent l’accès GitHub connecté, avec vérification de l’identité des arbres Git avant chaque mise à jour de branche, puis alignement du clone local.
+- Le téléchargement Gradle échoue dans le réseau Java local. La compilation ciblée Kotlin a permis les premiers contrôles ; la CI a ensuite vérifié le build Android complet et les 26 cas.
+- Deux configurations génériques JaCoCo ont produit un rapport absent. La CI le détecte désormais explicitement. L’activation native AGP `enableUnitTestCoverage` et son répertoire d’exécution ont résolu le problème, confirmé par le rapport XML CI.
+- Une limite d’utilisation du contrôle automatique a interrompu l’alignement local après un push déjà réussi. Après rétablissement de l’environnement, cet alignement a été effectué et le contenu local vérifié.
+
+### Vérifications restant sur machines cibles
+
+- [ ] Construire le paquet macOS et vérifier le helper MusicKit sur Mac.
+- [ ] Contrôler les parcours visuels et de lecture sur Mac et Android physiques : lecture, pause/skip, file d’attente et playlists avec comptes réels.
+
+Ces vérifications nécessitent les machines et comptes cibles. Les changements applicatifs de correction lint ou de nouvelles fonctionnalités restent hors périmètre. Les plans seront retirés après cette validation finale, conformément à leur règle de fin de vie.
