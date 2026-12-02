@@ -4,11 +4,11 @@
 
 Assainir les clones locaux de `ShiftCommander/parachord` (Desktop) et `ShiftCommander/parachord-mobile` (Android) : supprimer les anciennes suites de tests, abandonner le support iOS, réduire la dette documentaire et reconstruire des suites de tests cohérentes, simples et maintenables.
 
-Ces opérations sont validées. Exécuter le plan jusqu'au maximum réalisable, dans cet ordre, avec les seules tâches annexes indispensables. Préserver les fonctionnalités Desktop et Android ainsi que le travail local existant. Travailler localement, sans commit, push ni synchronisation upstream. Les dépôts originaux `Parachord/parachord` et `Parachord/parachord-mobile` servent de références historiques ; aucune sauvegarde supplémentaire des anciennes suites n'est nécessaire.
+Ces opérations sont validées. Exécuter le plan jusqu'au maximum réalisable, dans cet ordre, avec les seules tâches annexes indispensables. Préserver les fonctionnalités Desktop et Android ainsi que le travail local existant. Travailler dans les clones de cet environnement Work. Effectuer des commits réguliers par étape et des push opportuns sur une branche dédiée de chaque fork. Conserver la synchronisation upstream hors périmètre. Cette autorisation de commit et push a été confirmée par Tim le 2 décembre 2026. Les dépôts originaux `Parachord/parachord` et `Parachord/parachord-mobile` servent de références historiques ; aucune sauvegarde supplémentaire des anciennes suites n'est nécessaire.
 
 ## 1. État initial
 
-- [ ] Localiser les deux clones et vérifier leurs branches, modifications locales, fichiers non suivis et différences avec `origin`. Respecter les instructions locales applicables et préserver les changements préexistants.
+- [x] Localiser les deux clones et vérifier leurs branches, modifications locales, fichiers non suivis et différences avec `origin`. Respecter les instructions locales applicables et préserver les changements préexistants.
 - [ ] Utiliser `inventaire-markdown-parachord.md` comme point de départ. Actualiser les comptages à partir des fichiers locaux, en distinguant les fichiers suivis, les ajouts locaux et les liens symboliques. Exclure les dépendances installées, caches et artefacts générés.
 - [ ] Relever les commandes de compilation et de vérification existantes, les dépendances et les références aux tests et à iOS. Établir un état de référence pour les vérifications finales ; les anciens tests n'ont pas besoin d'être exécutés ou réparés.
 
@@ -86,3 +86,10 @@ Sur Mobile, `AGENTS.md` pointe vers `CLAUDE.md`. Dans `iosApp/`, `CLAUDE.md` poi
 Objectif : piloter et vérifier l'assainissement des deux forks Parachord, de l'état initial jusqu'à la validation des suites de tests reconstruites et de la documentation réduite.
 
 Mettre à jour les cases au fur et à mesure. Supprimer `inventaire-markdown-parachord.md` une fois le tri documentaire terminé et son bilan vérifié. Supprimer `PLAN.md` dès que son objectif est rempli et le bilan final communiqué. Si une intervention reste inachevée, conserver temporairement le plan pour permettre sa reprise. Ces documents sont des outils de travail temporaires, destinés à disparaître.
+
+## Journal de reprise (2 décembre 2026)
+
+- Clones propres de `design/shadcn-foundation` dans Work, alignés avec leur branche `origin` à la récupération. La base comprend les changements publiés sur GitHub.
+- Desktop : `a56208dca339167adc7b93de408e43636dd7a62b`. Android : `2e446ba0d7c8370ee057753afcc6d95f9faf6f69`.
+- Comptage initial hors documents temporaires PLAN/inventaire : Desktop 109 chemins Markdown et 2 055 855 caractères ; Android 72 chemins et 1 698 097 caractères. Les alias symboliques sont dédupliqués.
+- Les résultats des étapes seront ajoutés ici au fil des commits.
