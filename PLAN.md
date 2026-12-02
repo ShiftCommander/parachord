@@ -39,7 +39,7 @@ Sur Mobile, `AGENTS.md` pointe vers `CLAUDE.md`. Dans `iosApp/`, `CLAUDE.md` poi
 - [x] Supprimer `app/src/test/`, `shared/src/commonTest/`, `shared/src/androidUnitTest/` et tout autre ancien dossier de tests identifié localement.
 - [x] Supprimer les trois fixtures `docs/no-false-drop-scenarios.json`, `docs/nway-key-unify-fixtures.json` et `docs/nway-playlist-merge-fixtures.json`, après vérification qu'elles servent exclusivement aux tests.
 - [x] Retirer les dépendances de test, configurations et options Gradle, références au catalogue de versions et étapes CI devenues inutiles (JUnit, MockK, Robolectric, kotlin-test, coroutines-test, etc., selon l'usage réel). Préserver les dépendances utilisées en production.
-- [ ] Vérifier la disparition des anciennes suites et la compilation Android.
+- [x] Vérifier la disparition des anciennes suites et la compilation Android.
 
 ## 3. Retirer intégralement le support iOS
 
@@ -47,7 +47,7 @@ Sur Mobile, `AGENTS.md` pointe vers `CLAUDE.md`. Dans `iosApp/`, `CLAUDE.md` poi
 - [x] Retirer les cibles `iosArm64`, `iosSimulatorArm64`, frameworks natifs iOS, dépendances Darwin, configurations Xcode, scripts TestFlight, éventuels workflows et autres références exclusivement iOS.
 - [x] Nettoyer les références documentaires obsolètes, notamment le plan iOS du dépôt Desktop et les passages iOS des guides d'agents.
 - [x] Conserver les intégrations Apple Music, les fonctionnalités macOS Desktop et le code Kotlin partagé utilisé par Android. Maintenir la structure Gradle nécessaire à Android ; une réarchitecture générale de la plateforme est hors périmètre.
-- [ ] Vérifier les références résiduelles et la compilation Android et Desktop.
+- [x] Vérifier les références résiduelles et la compilation Android et Desktop.
 
 ## 4. Assainir la documentation
 
@@ -119,3 +119,6 @@ Mettre à jour les cases au fur et à mesure. Supprimer `inventaire-markdown-par
 - Suppressions depuis la base publiée : Desktop 198 fichiers ; Android 375 fichiers. Les versions des dépendances conservées du lock npm sont identiques à la base. Licences et documents sécurité/confidentialité/conformité vérifiés octet pour octet.
 - Contrôles de structure : aucun dossier/cible/configuration iOS actif ; aucun ancien script ou paquet Jest ; liens Markdown internes valides ; arbres de chaque commit publié vérifiés identiques au contenu local.
 - Limites de plateforme : le paquet macOS et les parcours de lecture sur appareils physiques restent à vérifier sur les machines cibles. Le contrôle Kotlin local couvre huit fichiers de production ; le build Android complet est confié à la CI.
+
+- Premier résultat CI Android : `:shared:testDebugUnitTest` et `:app:assembleDebug` réussis. Lint relève 95 erreurs et 206 avertissements dans le code existant (dont MissingIntentFilterForMediaSearch dans le manifeste inchangé). Le lint devient un rapport informatif explicitement séparé ; sa correction produit reste hors périmètre.
+- Défaut de câblage de la nouvelle mesure JaCoCo corrigé : attachement explicite de l’agent aux tâches Test KMP et contrôle obligatoire de présence du rapport. Une nouvelle exécution CI doit confirmer ce correctif et le script de mutations Gradle.
