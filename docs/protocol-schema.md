@@ -251,7 +251,7 @@ parachord://play/playlist?tracks={base64_json}&title={display_name}
 | `achordion.xyz/playlist/<mbid>` | Fetched from `https://achordion.xyz/api/playlist/<mbid>/xspf` (public, returns XSPF) — the page itself is bot-challenged by Vercel; only the `/api/` route is reachable from the app's IP. |
 | anything else | Falls back to the original behavior: fetch the URL and parse as XSPF / JSPF / JSON tracklist. |
 
-A pure host classifier helper lives in [`tests/helpers/playlist-url-classify.js`](../tests/helpers/playlist-url-classify.js) with tests in [`tests/protocol/playlist-url-classify.test.js`](../tests/protocol/playlist-url-classify.test.js).
+A pure host classifier helper lives in [`protocol-url.js`](../protocol-url.js) with tests in [`tests/protocol.test.js`](../tests/protocol.test.js).
 
 **Examples:**
 ```

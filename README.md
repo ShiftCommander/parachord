@@ -101,7 +101,7 @@ A modern multi-source music player inspired by [Tomahawk](https://github.com/tom
 - Full Apple Music playback needs Google's Widevine CDM, downloaded automatically on first launch (about 20 MB on disk)
 
 ### Building from Source
-- **Node.js 22 or newer** to build and run; **24.9 or newer** to run the test suite (jest loads the ESM-only packages through `require(esm)`, which it supports from Node 24.9). CI builds on 22 and tests on 24; the app itself runs on the Node 24 inside Electron 44.
+- **Node.js 24 or newer** for development and the native Node test runner.
 - A C/C++ toolchain for native addon compilation (`better-sqlite3`):
   - macOS: Xcode Command Line Tools (also provides the Swift toolchain that `npm run build:mac` uses for the MusicKit helper)
   - Windows: Visual Studio Build Tools with C++ workload
@@ -167,7 +167,7 @@ parachord/
 │   └── watcher.js         # File system watcher
 ├── musickit-helper/       # Native MusicKit helper (Swift, macOS only)
 ├── scripts/               # Build scripts (renderer bundle, .axe generator, VMP signing, notarization)
-├── tests/                 # Jest suites
+├── tests/                 # Behavioral Node tests
 ├── parachord-extension/   # Browser extension source
 └── .github/workflows/     # CI/CD pipeline
 ```
@@ -230,7 +230,7 @@ npm run typecheck   # tsc over the modules that opted into checkJs
 npm test            # Jest (builds the renderer bundle first; needs Node 24.9+, see Building from Source)
 ```
 
-Several runtime dependencies are ESM-only (`chokidar`, `electron-store`, `music-metadata`). The main process is CommonJS and loads them through Node's `require(esm)`, which Electron 44's Node 24 supports; `electron-store`'s class is therefore `require('electron-store').default`. Jest resolves them through the `module-sync` export condition (see `jest.config.js`) and loads them with `--experimental-vm-modules`, which the `test` scripts pass.
+Several runtime dependencies are ESM-only (`chokidar`, `electron-store`, `music-metadata`). The main process is CommonJS and loads them through Node's `require(esm)`, which Electron 44's Node 24 supports; `electron-store`'s class is therefore `require('electron-store').default`. Tests run with the native Node runner.
 
 ### Bumping Electron
 

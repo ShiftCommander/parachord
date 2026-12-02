@@ -45,22 +45,22 @@ Sur Mobile, `AGENTS.md` pointe vers `CLAUDE.md`. Dans `iosApp/`, `CLAUDE.md` poi
 
 - [x] Supprimer `iosApp/`, `shared/src/iosMain/`, `docs/design/parachord-ios/` et les plans exclusivement iOS. L'audit GitHub recensait respectivement 82, 19, 59 et 13 fichiers dans ces emplacements, soit 173 au total.
 - [x] Retirer les cibles `iosArm64`, `iosSimulatorArm64`, frameworks natifs iOS, dépendances Darwin, configurations Xcode, scripts TestFlight, éventuels workflows et autres références exclusivement iOS.
-- [ ] Nettoyer les références documentaires obsolètes, notamment le plan iOS du dépôt Desktop et les passages iOS des guides d'agents.
-- [ ] Conserver les intégrations Apple Music, les fonctionnalités macOS Desktop et le code Kotlin partagé utilisé par Android. Maintenir la structure Gradle nécessaire à Android ; une réarchitecture générale de la plateforme est hors périmètre.
+- [x] Nettoyer les références documentaires obsolètes, notamment le plan iOS du dépôt Desktop et les passages iOS des guides d'agents.
+- [x] Conserver les intégrations Apple Music, les fonctionnalités macOS Desktop et le code Kotlin partagé utilisé par Android. Maintenir la structure Gradle nécessaire à Android ; une réarchitecture générale de la plateforme est hors périmètre.
 - [ ] Vérifier les références résiduelles et la compilation Android et Desktop.
 
 ## 4. Assainir la documentation
 
-- [ ] Exploiter l'inventaire et le code actuel pour trier les Markdown : conserver, condenser, fusionner ou supprimer selon leur utilité réelle.
-- [ ] Supprimer les plans achevés, périmés ou redondants et les documents devenus inutiles. Transférer au préalable les informations opérationnelles encore pertinentes dans la documentation conservée. Préserver les licences, exigences légales, informations de sécurité et instructions nécessaires à l'exploitation.
-- [ ] Réduire fortement `AGENTS.md` et `CLAUDE.md` : conserver les règles actuelles, contraintes techniques indispensables, commandes utiles et particularités métier vérifiées. Éliminer l'historique, les répétitions, les plans achevés et les détails accessibles directement dans le code. Conserver une source d'instructions commune lorsque plusieurs agents en ont besoin.
-- [ ] Éviter de déplacer la même dette dans de nouveaux documents. Maintenir une documentation minimale, exacte, actualisée et navigable.
-- [ ] Recompter les fichiers et caractères Unicode après nettoyage, espaces et retours à la ligne compris. Dédupliquer le contenu des liens symboliques dans les totaux et vérifier les liens internes.
+- [x] Exploiter l'inventaire et le code actuel pour trier les Markdown : conserver, condenser, fusionner ou supprimer selon leur utilité réelle.
+- [x] Supprimer les plans achevés, périmés ou redondants et les documents devenus inutiles. Transférer au préalable les informations opérationnelles encore pertinentes dans la documentation conservée. Préserver les licences, exigences légales, informations de sécurité et instructions nécessaires à l'exploitation.
+- [x] Réduire fortement `AGENTS.md` et `CLAUDE.md` : conserver les règles actuelles, contraintes techniques indispensables, commandes utiles et particularités métier vérifiées. Éliminer l'historique, les répétitions, les plans achevés et les détails accessibles directement dans le code. Conserver une source d'instructions commune lorsque plusieurs agents en ont besoin.
+- [x] Éviter de déplacer la même dette dans de nouveaux documents. Maintenir une documentation minimale, exacte, actualisée et navigable.
+- [x] Recompter les fichiers et caractères Unicode après nettoyage, espaces et retours à la ligne compris. Dédupliquer le contenu des liens symboliques dans les totaux et vérifier les liens internes.
 
 ## 5. Reconstruire les suites de tests
 
-- [ ] Définir les comportements critiques à protéger en partant du code de production et des parcours utilisateurs réels. Prioriser notamment la lecture, la file d'attente, les playlists, la synchronisation, les intégrations et les interactions essentielles. Consulter les tests upstream uniquement si nécessaire pour retrouver un cas limite ou une régression pertinente.
-- [ ] Choisir une infrastructure de test minimale adaptée à chaque application. Réutiliser les outils natifs ou déjà présents lorsqu'ils suffisent.
+- [x] Définir les comportements critiques à protéger en partant du code de production et des parcours utilisateurs réels. Prioriser notamment la lecture, la file d'attente, les playlists, la synchronisation, les intégrations et les interactions essentielles. Consulter les tests upstream uniquement si nécessaire pour retrouver un cas limite ou une régression pertinente.
+- [x] Choisir une infrastructure de test minimale adaptée à chaque application. Réutiliser les outils natifs ou déjà présents lorsqu'ils suffisent.
 - [ ] Construire une suite indépendante, avec un budget initial de 100 à 200 cas maximum par dépôt. Viser le minimum utile, sans quota à remplir. Tout dépassement de 200 nécessite une validation explicite.
 - [ ] Réintégrer une exécution CI simple et cohérente pour les nouvelles suites.
 
@@ -99,3 +99,7 @@ Mettre à jour les cases au fur et à mesure. Supprimer `inventaire-markdown-par
 
 - Étape 2 : anciennes suites retirées (Desktop 127 fichiers ; Android 155 fichiers, fixtures comprises). Jest et ses dépendances transitives retirés par npm.
 - Étape 3 : cibles/sources iOS, app Swift/Xcode et maquettes supprimées. Les intégrations Apple Music Android/macOS restent conservées.
+
+- Documentation : guides agents condensés en une source commune par dépôt, plans historiques retirés, propositions encore utiles conservées côté Desktop. Licences, sécurité, confidentialité, conformité et documentation du design conservées.
+
+- Bilan documentaire vérifié (parachord, documents temporaires exclus) : 42 chemins Markdown, 411282 caractères Unicode uniques, guide commun 3786 caractères. Liens Markdown internes vérifiés. Inventaire temporaire supprimé.
